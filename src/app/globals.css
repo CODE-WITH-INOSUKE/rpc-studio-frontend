@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ink: #171717;
+    --color-body: #4d4d4d;
+    --color-mute: #8f8f8f;
+    --color-faint: #a1a1a1;
+    --color-hairline: #ebebeb;
+    --color-hairline-soft: #f2f2f2;
+    --color-canvas: #fafafa;
+    --color-canvas-elevated: #ffffff;
+    --color-link: #0070f3;
+    --color-link-deep: #0761d1;
+    --color-link-soft: #d3e5ff;
+    --color-error: #ee0000;
+    --color-error-deep: #c50000;
+    --color-warning: #f5a623;
+    --color-cyan: #50e3c2;
+    --color-violet: #7928ca;
+    --color-pink: #ff0080;
+    --color-magenta: #eb367f;
+    --gradient-dot: rgba(0,0,0,0.06);
+  }
+
+  .dark {
+    --color-ink: #f5f5f5;
+    --color-body: #a0a0a0;
+    --color-mute: #666666;
+    --color-faint: #444444;
+    --color-hairline: #222222;
+    --color-hairline-soft: #1a1a1a;
+    --color-canvas: #0a0a0a;
+    --color-canvas-elevated: #151515;
+    --color-link: #3291ff;
+    --color-link-deep: #0070f3;
+    --color-link-soft: #1a3a6a;
+    --color-error: #ff3333;
+    --color-error-deep: #ee0000;
+    --color-warning: #f5a623;
+    --color-cyan: #50e3c2;
+    --color-violet: #7928ca;
+    --color-pink: #ff0080;
+    --color-magenta: #eb367f;
+    --gradient-dot: rgba(255,255,255,0.04);
+  }
+
+  body {
+    @apply bg-canvas text-body text-body-md font-sans antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@layer components {
+  .btn-primary-pill {
+    @apply inline-flex items-center justify-center bg-ink text-white text-button-lg leading-5 rounded-pill px-[14px] h-10 transition-colors duration-150 cursor-pointer border-0;
+  }
+  .btn-primary-pill:hover {
+    @apply opacity-90;
+  }
+  .btn-primary-pill:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-secondary-pill {
+    @apply inline-flex items-center justify-center bg-canvas-elevated text-ink text-button-lg leading-5 rounded-pill px-[14px] h-10 border border-hairline transition-colors duration-150 cursor-pointer;
+  }
+  .btn-secondary-pill:hover {
+    @apply bg-hairline-soft;
+  }
+
+  .btn-primary-sm {
+    @apply inline-flex items-center justify-center bg-ink text-white text-button-md leading-5 rounded-sm px-[6px] h-9 transition-colors duration-150 cursor-pointer border-0;
+  }
+  .btn-primary-sm:hover {
+    @apply opacity-90;
+  }
+  .btn-primary-sm:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-ghost-sm {
+    @apply inline-flex items-center justify-center bg-canvas-elevated text-ink text-button-md leading-5 rounded-sm px-[6px] h-9 border border-hairline transition-colors duration-150 cursor-pointer;
+  }
+  .btn-ghost-sm:hover {
+    @apply bg-hairline-soft;
+  }
+
+  .btn-category-pill {
+    @apply inline-flex items-center justify-center bg-canvas-elevated text-ink text-button-md leading-5 rounded-pill-category px-4 h-9 border border-hairline transition-colors duration-150 cursor-pointer;
+  }
+  .btn-category-pill:hover {
+    @apply bg-hairline-soft;
+  }
+
+  .btn-danger-sm {
+    @apply inline-flex items-center justify-center bg-error text-white text-button-md leading-5 rounded-sm px-[6px] h-9 transition-colors duration-150 cursor-pointer border-0;
+  }
+  .btn-danger-sm:hover {
+    @apply opacity-90;
+  }
+
+  .input-field {
+    @apply w-full bg-canvas-elevated text-ink text-body-md leading-5 rounded-sm px-3 py-2 h-9 border border-hairline outline-none transition-colors duration-150;
+  }
+  .input-field:focus {
+    @apply border-link;
+    box-shadow: 0 0 0 1px var(--color-link);
+  }
+
+  .card {
+    @apply bg-canvas-elevated text-ink text-body-md border border-hairline rounded-md p-lg;
+  }
+
+  .card-elevated {
+    @apply bg-canvas-elevated text-ink text-body-md border border-hairline rounded-md p-lg;
+    box-shadow: 0px 2px 2px rgba(0,0,0,0.04), 0px 8px 16px -4px rgba(0,0,0,0.06);
+  }
+  .dark .card-elevated {
+    box-shadow: 0px 2px 2px rgba(0,0,0,0.15), 0px 8px 16px -4px rgba(0,0,0,0.3);
+  }
+
+  .select-field {
+    @apply w-full bg-canvas-elevated text-ink text-body-md leading-5 rounded-sm px-3 py-2 h-9 border border-hairline outline-none appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238f8f8f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+  .select-field:focus {
+    @apply border-link;
+    box-shadow: 0 0 0 1px var(--color-link);
+  }
+
+  .badge {
+    @apply inline-flex items-center bg-hairline-soft text-ink text-body-sm rounded-pill px-3 py-1;
+  }
+
+  .btn-category-pill-active {
+    @apply bg-ink text-white border-ink;
+  }
+  .btn-category-pill-active:hover {
+    @apply bg-ink;
+  }
+
+  .btn-category-pill-link-active {
+    @apply bg-link text-white border-link;
+  }
+  .btn-category-pill-link-active:hover {
+    @apply bg-link;
+  }
+
+  .dark .btn-primary-pill,
+  .dark .btn-primary-sm {
+    @apply bg-white text-black;
+  }
+  .dark .btn-primary-pill:hover,
+  .dark .btn-primary-sm:hover {
+    @apply opacity-90;
+  }
+
+  .dark .btn-category-pill-active {
+    @apply bg-white text-black border-white;
+  }
+  .dark .btn-category-pill-link-active {
+    @apply bg-link text-white border-link;
+  }
+}
+
+@layer utilities {
+  .mono-eyebrow {
+    @apply font-mono text-body-sm leading-4 uppercase tracking-wider;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #ebebeb transparent;
+  }
+  .dark .scrollbar-thin {
+    scrollbar-color: #222222 transparent;
+  }
+
+  .mesh-gradient {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(0,124,240,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(121,40,202,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 75% 25%, rgba(255,0,128,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 60% 60%, rgba(80,227,194,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 30% 70%, rgba(249,203,40,0.06) 0%, transparent 50%);
+  }
+  .dark .mesh-gradient {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(0,124,240,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(121,40,202,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 75% 25%, rgba(255,0,128,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 60% 60%, rgba(80,227,194,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 30% 70%, rgba(249,203,40,0.04) 0%, transparent 50%);
+  }
+}
