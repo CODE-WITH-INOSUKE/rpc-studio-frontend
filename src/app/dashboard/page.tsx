@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { api, clearToken } from '@/lib/api';
 import type { User } from '@/lib/types';
 
-const statusOptions = ['online', 'idle', 'dnd', 'invisible'];
+const statusOptions = ['online', 'idle', 'dnd', 'invisible'] as const;
 const statusColors: Record<string, string> = {
   online: 'bg-link',
   idle: 'bg-warning',
@@ -74,10 +74,11 @@ export default function DashboardPage() {
 
   return (
     <div className="p-4 md:p-8 lg:p-xl max-w-4xl mx-auto">
-      <h1 className="text-heading-lg text-ink mb-1">Dashboard</h1>
-      <p className="mono-eyebrow text-mute mb-8">Manage your Discord profile &amp; connection</p>
+      <div className="mb-section">
+        <h1 className="text-heading-lg text-ink mb-1">Dashboard</h1>
+        <p className="mono-eyebrow text-mute">Manage your Discord profile &amp; connection</p>
+      </div>
 
-      {/* User Profile Card */}
       <div className="card mb-6">
         <div className="flex items-center gap-4 mb-6">
           <div className="w-16 h-16 rounded-full bg-hairline-soft overflow-hidden flex-shrink-0">
@@ -112,9 +113,7 @@ export default function DashboardPage() {
                   key={s}
                   onClick={() => setStatus(s)}
                   className={`btn-category-pill text-body-md ${
-                    status === s
-                      ? 'btn-category-pill-active'
-                      : ''
+                    status === s ? 'btn-category-pill-active' : ''
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${statusColors[s]} mr-1.5`} />
@@ -158,7 +157,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Quick Actions */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a
           href="/rich-presence"

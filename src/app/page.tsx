@@ -59,11 +59,10 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-canvas px-4 relative overflow-hidden">
-      {/* Mesh gradient hero */}
       <div className="absolute inset-0 mesh-gradient pointer-events-none" />
 
       <div className="relative w-full max-w-md text-center">
-        <div className="mb-8">
+        <div className="mb-section">
           <div className="text-5xl mb-4">✦</div>
           <h1 className="text-display-xl text-ink mb-3">
             RPC Studio
@@ -73,7 +72,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="card text-left mb-4">
+        <div className="card text-left mb-6">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-5 rounded-full bg-ink text-white flex items-center justify-center text-body-sm">✓</span>
@@ -95,7 +94,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-error/10 border border-error/30 rounded-sm text-body-md text-error">
+          <div className="mb-4 p-3 rounded-sm text-body-md text-error bg-error/10 border border-error/30">
             {error}
           </div>
         )}

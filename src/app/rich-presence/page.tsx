@@ -78,10 +78,11 @@ export default function RichPresencePage() {
 
   return (
     <div className="p-4 md:p-8 lg:p-xl max-w-4xl mx-auto">
-      <h1 className="text-heading-lg text-ink mb-1">Rich Presence</h1>
-      <p className="mono-eyebrow text-mute mb-8">Customise your Discord activity display</p>
+      <div className="mb-section">
+        <h1 className="text-heading-lg text-ink mb-1">Rich Presence</h1>
+        <p className="mono-eyebrow text-mute">Customise your Discord activity display</p>
+      </div>
 
-      {/* Tabs */}
       <div className="flex gap-2 mb-6">
         {(['rich', 'spotify'] as const).map((tab) => (
           <button
@@ -96,7 +97,6 @@ export default function RichPresencePage() {
         ))}
       </div>
 
-      {/* Rich Presence Form */}
       {activeTab === 'rich' && (
         <div className="space-y-6">
           <div className="card">
@@ -198,7 +198,6 @@ export default function RichPresencePage() {
         </div>
       )}
 
-      {/* Spotify Form */}
       {activeTab === 'spotify' && (
         <div className="card space-y-4">
           <h2 className="text-heading-md text-ink mb-4">Spotify Presence</h2>
@@ -237,7 +236,6 @@ export default function RichPresencePage() {
           </button>
         </div>
       )}
-
     </div>
   );
 }

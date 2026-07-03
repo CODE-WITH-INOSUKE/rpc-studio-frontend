@@ -60,10 +60,7 @@ export default function Sidebar() {
       </button>
 
       {open && (
-        <div
-          className="fixed inset-0 bg-black/20 z-40 lg:hidden"
-          onClick={() => setOpen(false)}
-        />
+        <div className="fixed inset-0 bg-black/20 z-40 lg:hidden" onClick={() => setOpen(false)} />
       )}
 
       <aside
@@ -100,7 +97,6 @@ export default function Sidebar() {
         </nav>
 
         <div className="px-3 py-4 border-t border-hairline space-y-2">
-          {/* Theme toggle */}
           <button
             onClick={toggle}
             className="flex items-center gap-3 w-full px-4 py-2.5 rounded-sm text-body-md text-body hover:text-ink hover:bg-hairline-soft transition-colors"
@@ -129,6 +125,7 @@ export default function Sidebar() {
               <span className="text-body-md text-ink truncate">{user.global_name || user.username}</span>
             </div>
           )}
+
           <Link
             href="/"
             onClick={() => { setOpen(false); localStorage.removeItem('token'); }}

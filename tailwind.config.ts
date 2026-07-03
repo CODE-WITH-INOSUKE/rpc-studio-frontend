@@ -24,12 +24,6 @@ const config: Config = {
         violet: 'var(--color-violet)',
         pink: 'var(--color-pink)',
         magenta: 'var(--color-magenta)',
-        'gradient-develop-start': '#007cf0',
-        'gradient-develop-end': '#00dfd8',
-        'gradient-preview-start': '#7928ca',
-        'gradient-preview-end': '#ff0080',
-        'gradient-ship-start': '#ff4d4d',
-        'gradient-ship-end': '#f9cb28',
       },
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],

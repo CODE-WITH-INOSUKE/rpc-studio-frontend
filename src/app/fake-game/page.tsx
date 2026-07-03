@@ -90,7 +90,7 @@ export default function FakeGamePage() {
           {syncLoading ? 'Syncing...' : 'Sync Game List'}
         </button>
       </div>
-      <p className="mono-eyebrow text-mute mb-8">
+      <p className="mono-eyebrow text-mute mb-section">
         Add games to show as &quot;Playing&quot; on your Discord profile
       </p>
 
@@ -101,7 +101,7 @@ export default function FakeGamePage() {
         </div>
 
         {myGames.length === 0 ? (
-          <div className="text-center py-8">
+          <div className="text-center py-3xl">
             <p className="text-body-md text-body mb-1">No games added yet</p>
             <p className="text-body-sm text-mute">
               Click &quot;Add Game&quot; to search Discord&apos;s detectable games
@@ -118,11 +118,9 @@ export default function FakeGamePage() {
                 <div className="flex items-center gap-3 ml-3 shrink-0">
                   <button
                     onClick={() => handleToggle(game.id)}
-                  className={`btn-category-pill text-body-sm ${
-                    game.is_running
-                      ? 'btn-category-pill-link-active'
-                      : ''
-                  }`}
+                    className={`btn-category-pill text-body-sm ${
+                      game.is_running ? 'btn-category-pill-link-active' : ''
+                    }`}
                   >
                     {game.is_running ? 'Playing' : 'Idle'}
                   </button>
